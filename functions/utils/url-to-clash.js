@@ -295,6 +295,12 @@ function parseVlessUrl(url) {
             proxy.flow = params.get('flow');
         }
 
+        // VLESS Encryption (如 mlkem768x25519plus.*): 透传, none 时不写
+        const encryption = params.get('encryption');
+        if (encryption && encryption !== 'none') {
+            proxy.encryption = encryption;
+        }
+
         // ALPN
         if (params.get('alpn')) {
             proxy.alpn = params.get('alpn').split(',');
